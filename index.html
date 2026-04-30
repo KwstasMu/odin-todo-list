@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To Do</title>
+  <script defer src="main.js"></script></head>
+  <header>
+    <nav>
+      <h1 class="nav-header">It's time TODO!</h1>
+    </nav>
+  </header>
+  <body>
+    <div class="utilities">
+      <div class="utility-buttons">
+        <button class="add-item-button">Add item?</button>
+        <button class="add-category-button">Add category</button>
+      </div>
+
+      <ul class="categories" id="categories">
+        <li class="category All" id="All">All</li>
+      </ul>
+    </div>
+
+    <div class="main"></div>
+
+    <div class="popup"></div>
+
+    <template class="item-form">
+      <form>
+        <p id="error"></p>
+        <fieldset>
+          <label for="title">* Title:</label>
+          <input type="text" name="title" id="title" required />
+
+          <label for="description">* Description:</label>
+          <input type="text" name="description" id="description" />
+        </fieldset>
+
+        <fieldset>
+          <label for="date">* Date:</label>
+          <input type="date" name="date" id="date" />
+
+          <label for="time">*Time:</label>
+          <input type="time" name="time" id="time" max="23:59"/>
+
+          <select id="priorityOption">
+            <option selected disabled value="">Priority</option>
+            <option id="chill" value="chill">Chill</option>
+            <option id="atSomePoint" value="At Some Point">
+              At Some Point
+            </option>
+            <option id="ASAP" value="ASAP">ASAP</option>
+          </select>
+        </fieldset>
+
+        <label for="notes">Notes(optional):</label>
+        <textarea id="notes"></textarea>
+
+        <select id="categoryOption">
+          <option selected disabled value="">Category</option>
+          <option id="all" value="all">All</option>
+        </select>
+
+        <button class="save" id="saveItem">Save</button>
+      </form>
+    </template>
+
+    <template class="add-category-form">
+      <p id="error"></p>
+      <label for="category">Category:</label>
+      <input type="text" name="category" id="category" />
+
+      <button class="save" id="saveCategory">Save</button>
+    </template>
+
+    <template class="edit-item-form">
+      <form>
+        <p id="error"></p>
+        <fieldset>
+          <input type="text" name="title" id="title" required />
+
+          <input type="text" name="description" id="description" />
+        </fieldset>
+
+        <fieldset>
+          <input type="time" name="time" id="time"/>
+          <input type="date" name="date" id="date" />
+
+          <select id="priorityOption">
+            <option id="chill" value="Chill">Chill</option>
+            <option id="atSomePoint" value="At Some Point">
+              At Some Point
+            </option>
+            <option id="ASAP" value="ASAP">ASAP</option>
+          </select>
+        </fieldset>
+
+        <textarea id="notes"></textarea>
+
+        <select id="categoryOption"></select>
+
+        <button class="save" id="saveEditedItem">Save</button>
+      </form>
+    </template>
+
+    <template class="delete-item-form">
+      <h1 class="delete-item-text"></h1>
+      <button class="delete">Delete</button>
+      <button class="cancel">Cancel</button>
+    </template>
+
+    <template class="expand-item-form">
+      <h1 class="item-title">Title:</h1>
+      <p class="item-description">Description:</p>
+      <p class="item-date">Date:</p>
+      <h3 class="item-priority">Priority:</h3>
+      <p class="item-status">Status:</p>
+      <h3 class="item-category">Category:</h3>
+    </template>
+  </body>
+</html>
